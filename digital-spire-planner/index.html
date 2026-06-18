@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171a20">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="数字尖塔">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>数字尖塔：规划者</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar">
+      <div>
+        <p class="kicker">Digital Spire</p>
+        <h1>数字尖塔：规划者</h1>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="ghost-button is-hidden" type="button">安装到手机</button>
+        <button id="newRunBtn" class="ghost-button" type="button">新局</button>
+        <button id="metaBtn" class="ghost-button" type="button">局外成长</button>
+      </div>
+    </section>
+
+    <section id="startScreen" class="screen start-screen">
+      <div class="intro-panel">
+        <p class="kicker">开局遗物</p>
+        <h2>选择一个规则偏移，开始爬塔。</h2>
+        <p>每一步滑动都在塑造棋盘，每个遗物都会改变后续节点的计算方式。</p>
+      </div>
+      <div id="starterRelics" class="choice-grid"></div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen is-hidden">
+      <aside class="status-rail">
+        <div class="run-card">
+          <span>层数</span>
+          <strong id="floorText">1 / 3</strong>
+        </div>
+        <div class="run-card">
+          <span>节点</span>
+          <strong id="nodeText">普通</strong>
+        </div>
+        <div class="run-card">
+          <span>步数</span>
+          <strong id="stepsText">4</strong>
+        </div>
+        <div class="meter-card">
+          <div class="meter-head">
+            <span>秩序</span>
+            <strong id="orderText">5</strong>
+          </div>
+          <div id="orderPips" class="pips"></div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-head">
+            <span>混乱</span>
+            <strong id="chaosText">0 / 6</strong>
+          </div>
+          <div class="chaos-bar"><i id="chaosFill"></i></div>
+        </div>
+        <div class="run-card">
+          <span>金币</span>
+          <strong id="goldText">0</strong>
+        </div>
+      </aside>
+
+      <section class="board-column">
+        <div class="node-strip" id="nodeStrip"></div>
+        <div class="objective-card">
+          <p id="objectiveType">普通节点</p>
+          <h2 id="objectiveText">合成 8</h2>
+          <span id="messageText">使用方向键、WASD 或下方按钮滑动。</span>
+        </div>
+        <div id="board" class="board" aria-label="数字棋盘"></div>
+        <div class="controls" aria-label="滑动方向">
+          <button data-dir="up" type="button" aria-label="向上">↑</button>
+          <button data-dir="left" type="button" aria-label="向左">←</button>
+          <button data-dir="down" type="button" aria-label="向下">↓</button>
+          <button data-dir="right" type="button" aria-label="向右">→</button>
+        </div>
+      </section>
+
+      <aside class="build-rail">
+        <div class="panel">
+          <div class="panel-head">
+            <p class="kicker">Relics</p>
+            <strong id="relicCountText">0 / 6</strong>
+          </div>
+          <div id="relicList" class="relic-list"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <p class="kicker">Next</p>
+            <strong>生成预览</strong>
+          </div>
+          <div id="previewList" class="preview-list"></div>
+        </div>
+        <button id="swapBtn" class="primary-button is-hidden" type="button">空间置换</button>
+      </aside>
+    </section>
+  </main>
+
+  <div id="modal" class="modal is-hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <p id="modalKicker" class="kicker">奖励</p>
+        <h2 id="modalTitle">选择遗物</h2>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
